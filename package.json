@@ -1,0 +1,144 @@
+{
+  "name": "relay-context-bridge",
+  "displayName": "Relay",
+  "publisher": "relay-local",
+  "description": "Watch usage, track reset timers and hand off work between Claude Code, Codex and Cline before a limit.",
+  "version": "0.4.0",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "relay.switch",
+        "title": "Relay: Switch Assistant"
+      },
+      {
+        "command": "relay.codex",
+        "title": "Relay: Continue in Codex"
+      },
+      {
+        "command": "relay.claude",
+        "title": "Relay: Continue in Claude Code"
+      },
+      {
+        "command": "relay.cline",
+        "title": "Relay: Continue in Cline"
+      },
+      {
+        "command": "relay.clear",
+        "title": "Relay: Clear Saved Handoffs"
+      },
+      {
+        "command": "relay.mcp",
+        "title": "Relay: Show MCP Setup"
+      },
+      {
+        "command": "relay.watch",
+        "title": "Relay: Watch Session for Failover"
+      },
+      {
+        "command": "relay.stop",
+        "title": "Relay: Stop Watching"
+      },
+      {
+        "command": "relay.monitor",
+        "title": "Relay: Manage Failover"
+      },
+      {
+        "command": "relay.history",
+        "title": "Relay: Handoff History"
+      },
+      {
+        "command": "relay.dashboard",
+        "title": "Relay: Usage Dashboard"
+      },
+      {
+        "command": "relay.usageSetup",
+        "title": "Relay: Connect Usage Data"
+      }
+    ],
+    "configuration": {
+      "title": "Relay",
+      "properties": {
+        "relay.claudeProjects": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Absolute Claude projects directory. Defaults to ~/.claude/projects."
+        },
+        "relay.codexSessions": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Absolute Codex sessions directory. Defaults to ~/.codex/sessions."
+        },
+        "relay.includeFiles": {
+          "type": "boolean",
+          "default": true,
+          "scope": "machine",
+          "description": "Include paths of Git changes in the selected folder. File contents are excluded."
+        },
+        "relay.clineSessions": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Absolute Cline sessions directory. Defaults to ~/.cline/data/sessions."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "relay.switch",
+        "key": "ctrl+alt+shift+r",
+        "mac": "cmd+alt+shift+r"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "esbuild server.js --bundle --platform=node --target=node20 --outfile=mcp.cjs --minify",
+    "package": "npm run build && vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@vscode/vsce": "3.6.2",
+    "esbuild": "0.28.2"
+  },
+  "icon": "relay.png",
+  "keywords": [
+    "Claude Code",
+    "Codex",
+    "Cline",
+    "handoff",
+    "context",
+    "failover"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SarvariHarshitha/relay.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SarvariHarshitha/relay/issues"
+  },
+  "homepage": "https://github.com/SarvariHarshitha/relay#readme"
+}
