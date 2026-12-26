@@ -1,4 +1,4 @@
-# Relay
+# Relay — AI Context Bridge
 
 Move a task between Cline, Claude Code and Codex in desktop VS Code. Relay uses the status bar and a temporary Markdown editor for review. You keep chatting in the provider's own panel.
 

@@ -1,6 +1,6 @@
 {
-  "name": "relay-context-bridge",
-  "displayName": "Relay",
+  "name": "relay-ai-handoff",
+  "displayName": "Relay — AI Context Bridge",
   "publisher": "SarvariHarshitha",
   "description": "Watch usage, track reset timers and hand off work between Claude Code, Codex and Cline before a limit.",
   "version": "0.4.0",
